@@ -1,0 +1,4 @@
+model,description,auc,log_loss
+logreg,logistic regression,0.6802459493377707,0.5983983789044566
+gboost_additive,"boosting, additive (no interactions)",0.6792998957060805,0.5988532390853447
+gboost,"boosting, with interactions",0.6822678673967121,0.5968150021787638

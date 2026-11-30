@@ -39,6 +39,9 @@ DAYS_CAP = 365        # days since last match capped at one year (heavy right ta
 
 # Elo rating (overall and per surface), updated match by match
 ELO_START = 1500.0
+# K-factor that decays with the number of matches played, K = 250 / (n + 5) ** 0.4.
+# Source of the form and the constants: the Elo ratings for tennis published by
+# FiveThirtyEight (also used by Tennis Abstract); the formula is reused here, the code is own.
 ELO_K_SCALE, ELO_K_SHIFT, ELO_K_EXP = 250.0, 5.0, 0.4   # K = 250 / (n + 5) ** 0.4
 
 
