@@ -3,8 +3,7 @@
 Semester project for Advanced Data Analytics (HEC Lausanne, autumn 2026).
 Author: Matteo Barrella. Proposal approved by the teaching assistant on 1 November 2026.
 
-**Status: work in progress.** Stages 1 to 5 are done (data, cleaning and features, models, figures, extra analyses). Paper and recording still to come.
-Figures, paper and recording are still to be added.
+**Status: work in progress.** Stages 1 to 5 (data, cleaning and features, models, figures, extra analyses) and the paper are done. The recording is still to come.
 
 ## Research question
 
@@ -22,6 +21,7 @@ archival mirror. Source, commit and licence (CC BY-NC-SA 4.0) are in [`data/SOUR
 
 ```
 README.md
+paper.pdf                 the paper (SIAM style)
 requirements.txt
 code/
   01_get_data.py      checks the data files, downloads missing ones from the pinned mirror commit
@@ -38,7 +38,7 @@ results/                  tables written by 03_models.ipynb (metrics, CV results
 figures/                  figures (png and pdf) and results table written by 04_figures.ipynb and 05_analysis.ipynb
 ```
 
-To be added: `paper.pdf`, `recording.mp4` (or a link).
+To be added: `recording.mp4` (or a link).
 
 ## How to reproduce
 
@@ -78,6 +78,7 @@ and a truncation test that rebuilds the features on data cut at a match. Both ar
 * Libraries: pandas, NumPy, scikit-learn, matplotlib, Jupyter (used as intended, no attribution needed).
 * Data: Jeff Sackmann, CC BY-NC-SA 4.0 (see above).
 * Generative AI: Claude (Anthropic) was used to write the first version of `helpers.py`,
-  `01_get_data.py`, `02_clean.ipynb`, `03_models.ipynb`, `04_figures.ipynb` and `05_analysis.ipynb`, and to draft this README. The author reviewed the code.
+  `01_get_data.py`, `02_clean.ipynb`, `03_models.ipynb`, `04_figures.ipynb` and `05_analysis.ipynb`, to draft this README, to draft the text of the paper from the results, and to search for and check the references of the related-work section. The author reviewed the code.
   This list is the basis for the declaration in the paper's appendix and is kept up to date.
-* Code from the course: none reused so far.
+* Elo ratings: the form of the update follows the tennis Elo ratings of FiveThirtyEight (parameters 250, 5 and 0.4 on the 400-point scale, as reported by Hong Suh, "A generalized Elo system for tennis players, part 1", 2020). The implementation in `helpers.py` is original, and the source is named in a comment before the constants.
+* Code from the course: none reused.
