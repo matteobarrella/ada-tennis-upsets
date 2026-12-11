@@ -22,6 +22,7 @@ archival mirror. Source, commit and licence (CC BY-NC-SA 4.0) are in [`data/SOUR
 ```
 README.md
 paper.pdf                 the paper (SIAM style)
+main.py                   runs the five stages below in order (no analysis code of its own)
 requirements.txt
 code/
   01_get_data.py      checks the data files, downloads missing ones from the pinned mirror commit
@@ -42,10 +43,22 @@ To be added: `recording.mp4` (or a link).
 
 ## How to reproduce
 
-From the repository root, in this order:
+From the repository root:
 
 ```
 pip install -r requirements.txt
+python main.py
+```
+
+`main.py` runs the five stages in order, each notebook top to bottom in its own fresh kernel
+(started from the folder `code/`, so the relative paths work). It contains no analysis code and does not
+modify the notebooks; it only rewrites the files the stages produce (`data/processed`, `results`, `figures`).
+It prints a line when each stage starts and ends, and stops at the first error.
+A harmless `IPKernelApp WARNING | Kernel is running over TCP without encryption` message appears for each notebook.
+
+The stages can also be run one at a time, which gives the same result:
+
+```
 python code/01_get_data.py
 cd code
 jupyter nbconvert --to notebook --execute --inplace 02_clean.ipynb
@@ -54,13 +67,12 @@ jupyter nbconvert --to notebook --execute --inplace 04_figures.ipynb
 jupyter nbconvert --to notebook --execute --inplace 05_analysis.ipynb
 ```
 
-Each notebook runs top to bottom in a fresh kernel from the folder `code/`.
-Running time: `02_clean.ipynb` under one minute, `03_models.ipynb` about 6 minutes, `04_figures.ipynb` a few seconds, `05_analysis.ipynb` about one minute.
+Running time: about 10 minutes in total. `02_clean.ipynb` under one minute, `03_models.ipynb` about 6 minutes, `04_figures.ipynb` a few seconds, `05_analysis.ipynb` about one minute.
 Nothing beyond the course workspace (Nuvolos) is needed.
 
 The three libraries that affect the numbers are pinned in `requirements.txt` to the versions installed on Nuvolos (pandas 2.3.3, NumPy 2.3.5, scikit-learn 1.8.0). With other versions the gradient boosting results move in the third decimal (checked: the AUC of the best model differs by about 0.001), and all saved results match a fresh run on Nuvolos.
 
-Note for Nuvolos: its notebook kernels start in `/files`, not in the notebook's folder. Run
+Note for Nuvolos: `python main.py` is not affected, but notebooks opened by hand in JupyterLab start their kernels in `/files`, not in the notebook's folder. In that case run
 `%cd` into the `code/` folder in a first cell (or start the notebooks from a terminal in
 `code/`) so that the relative paths `../data` work.
 
@@ -78,7 +90,7 @@ and a truncation test that rebuilds the features on data cut at a match. Both ar
 * Libraries: pandas, NumPy, scikit-learn, matplotlib, Jupyter (used as intended, no attribution needed).
 * Data: Jeff Sackmann, CC BY-NC-SA 4.0 (see above).
 * Generative AI: Claude (Anthropic) was used to write the first version of `helpers.py`,
-  `01_get_data.py`, `02_clean.ipynb`, `03_models.ipynb`, `04_figures.ipynb` and `05_analysis.ipynb`, to draft this README, to draft the text of the paper from the results, and to search for and check the references of the related-work section. The author reviewed the code.
+  `01_get_data.py`, `02_clean.ipynb`, `03_models.ipynb`, `04_figures.ipynb`, `05_analysis.ipynb` and `main.py`, to draft this README, to draft the text of the paper from the results, and to search for and check the references of the related-work section. The author reviewed the code.
   This list is the basis for the declaration in the paper's appendix and is kept up to date.
 * Elo ratings: the form of the update follows the tennis Elo ratings of FiveThirtyEight (parameters 250, 5 and 0.4 on the 400-point scale, as reported by Hong Suh, "A generalized Elo system for tennis players, part 1", 2020). The implementation in `helpers.py` is original, and the source is named in a comment before the constants.
 * Code from the course: none reused.
