@@ -3,7 +3,7 @@
 Semester project for Advanced Data Analytics (HEC Lausanne, autumn 2026).
 Author: Matteo Barrella. Proposal approved by the teaching assistant on 1 November 2026.
 
-**Status: work in progress.** Stages 1 to 5 (data, cleaning and features, models, figures, extra analyses) and the paper are done. The recording is still to come.
+**Status: complete.** Stages 1 to 5 (data, cleaning and features, models, figures, extra analyses) and the paper are done. Video recording (about 12 minutes): https://www.loom.com/share/e1d0ca1628924dba8cd9502a784e1bb5
 
 ## Research question
 
@@ -39,7 +39,7 @@ results/                  tables written by 03_models.ipynb (metrics, CV results
 figures/                  figures (png and pdf) and results table written by 04_figures.ipynb and 05_analysis.ipynb
 ```
 
-To be added: `recording.mp4` (or a link).
+Video recording (about 12 minutes): https://www.loom.com/share/e1d0ca1628924dba8cd9502a784e1bb5
 
 ## How to reproduce
 
